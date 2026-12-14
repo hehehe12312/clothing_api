@@ -3,5 +3,6 @@ sku：XM-01
 arrive_date：2026-12-28
 stock：64
 complaint_point：暂无集中客诉
+price：899
 competitor_price：北面 Apex软壳 999
 fabric_note：弹力软壳，防泼水

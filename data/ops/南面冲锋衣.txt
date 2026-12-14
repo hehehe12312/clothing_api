@@ -3,5 +3,6 @@ sku：NM-01
 arrive_date：2026-12-18
 stock：12
 complaint_point：拉链易卡
+price：1499
 competitor_price：北面 1990山岳硬壳 1599
 fabric_note：三层压胶硬壳，全压胶接缝

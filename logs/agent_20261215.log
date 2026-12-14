@@ -58,3 +58,192 @@
 2026-12-15 00:14:08 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有6条消息，消息如下：
 2026-12-15 00:14:08 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
 2026-12-15 00:14:08 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "客诉风险", "level": "中", "reason": "东面冲锋衣（DM-01）投诉点为袖口易进水，存在集中客诉风险"}, {"type": "客诉风险", "level": "中", "reason": "南面冲锋衣（NM-01）投诉点为拉链易卡，存在集中客诉风险"}, {"type": "库存风险", "level": "中", "reason": "南面冲锋衣（NM-01）库存仅12，低于东面冲锋衣36和西面冲锋衣64"}], "todo_list": [{"content": "跟进东面冲锋衣（DM-01）袖口易进水问题，核实并处理客诉", "priority": "中"}, {"content": "跟进南面冲锋衣（NM-01）拉链易卡问题，核实并处理客诉", "priority": "中"}, {"content": "关注南面冲锋衣（NM-01）库存12，评估补货需求", "priority": "中"}]}
+2026-12-15 00:22:01 - agent - WARNING - analysis_tools.py:257 - [analysis] 知识库检索失败: 向量库还没有打开
+2026-12-15 00:22:01 - agent - WARNING - analysis_tools.py:363 - [extract_business_info] JSON 解析失败
+2026-12-15 00:22:14 - agent - INFO - loader.py:26 - 开始加载聊天模型
+2026-12-15 00:22:15 - agent - INFO - loader.py:30 - 开始加载嵌入模型
+2026-12-15 00:22:15 - agent - INFO - loader.py:36 - 开始打开运营知识库
+2026-12-15 00:22:15 - agent - INFO - loader.py:40 - 开始组装商品运营分析助手
+2026-12-15 00:22:15 - agent - INFO - loader.py:45 - 商品运营分析助手已可回复
+2026-12-15 00:22:15 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/东面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/西面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/DailyShade.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/AirCool_Mesh.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/南面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/TrailUV_Pro.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/SunShield.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/风险待办规则.txt 内容已经存在于知识库，跳过
+2026-12-15 00:22:15 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-15 00:23:40 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有4条消息，消息如下：
+2026-12-15 00:23:40 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:23:40 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 西面冲锋衣已到货
+2026-12-15 00:23:40 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:23:40 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '西面冲锋衣已到货'}
+2026-12-15 00:23:41 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:23:41 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有6条消息，消息如下：
+2026-12-15 00:23:41 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:23:41 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}
+2026-12-15 00:23:42 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:23:42 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}'}
+2026-12-15 00:23:42 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:23:42 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有8条消息，消息如下：
+2026-12-15 00:23:42 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:23:42 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [], "todo_list": []}
+2026-12-15 00:26:44 - agent - INFO - loader.py:26 - 开始加载聊天模型
+2026-12-15 00:26:44 - agent - INFO - loader.py:30 - 开始加载嵌入模型
+2026-12-15 00:26:44 - agent - INFO - loader.py:36 - 开始打开运营知识库
+2026-12-15 00:26:45 - agent - INFO - loader.py:40 - 开始组装商品运营分析助手
+2026-12-15 00:26:45 - agent - INFO - loader.py:45 - 商品运营分析助手已可回复
+2026-12-15 00:26:45 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/东面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/西面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/DailyShade.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/AirCool_Mesh.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/南面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/TrailUV_Pro.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/SunShield.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/风险待办规则.txt 内容已经存在于知识库，跳过
+2026-12-15 00:26:45 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-15 00:27:46 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有6条消息，消息如下：
+2026-12-15 00:27:46 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:27:46 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 南面冲锋衣2026年12月18号到货
+2026-12-15 00:27:47 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:27:47 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '南面冲锋衣2026年12月18号到货'}
+2026-12-15 00:27:48 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:27:48 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有8条消息，消息如下：
+2026-12-15 00:27:48 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:27:48 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026年12月18号", "stock": "12", "complaint_point": "拉链易卡", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}
+2026-12-15 00:27:49 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:27:49 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026年12月18号", "stock": "12", "complaint_point": "拉链易卡", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}'}
+2026-12-15 00:27:49 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:27:49 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有10条消息，消息如下：
+2026-12-15 00:27:49 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:27:49 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "商品质量风险", "level": "中", "reason": "投诉点为拉链易卡，存在已知使用体验问题"}], "todo_list": [{"content": "核实并处理拉链易卡问题", "priority": "中"}]}
+2026-12-15 00:28:27 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有8条消息，消息如下：
+2026-12-15 00:28:27 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:28:27 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 冲锋衣
+2026-12-15 00:28:27 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:28:27 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '冲锋衣'}
+2026-12-15 00:28:28 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:28:28 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有10条消息，消息如下：
+2026-12-15 00:28:28 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:28:28 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "products": [{"product_name": "东面冲锋衣", "sku": "DM-01", "arrive_date": "2026-12-22", "stock": "36", "complaint_point": "袖口易进水", "competitor_price": "北面 Venture轻量 1299", "fabric_note": "两层压胶轻量面料"}, {"product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}, {"product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}]}
+2026-12-15 00:28:29 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:28:29 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "products": [{"product_name": "东面冲锋衣", "sku": "DM-01", "arrive_date": "2026-12-22", "stock": "36", "complaint_point": "袖口易进水", "competitor_price": "北面 Venture轻量 1299", "fabric_note": "两层压胶轻量面料"}, {"product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}, {"product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}]}'}
+2026-12-15 00:28:30 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:28:30 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有12条消息，消息如下：
+2026-12-15 00:28:30 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:28:30 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "客诉风险", "level": "中", "reason": "东面冲锋衣（DM-01）投诉点为袖口易进水，存在集中客诉风险"}, {"type": "客诉风险", "level": "中", "reason": "南面冲锋衣（NM-01）投诉点为拉链易卡，存在集中客诉风险"}, {"type": "库存风险", "level": "中", "reason": "南面冲锋衣（NM-01）库存仅12，低于东面冲锋衣36和西面冲锋衣64"}], "todo_list": [{"content": "针对东面冲锋衣（DM-01）袖口易进水问题，核查并跟进袖口工艺或使用说明", "priority": "中"}, {"content": "针对南面冲锋衣（NM-01）拉链易卡问题，核查并跟进拉链质量或使用说明", "priority": "中"}, {"content": "关注南面冲锋衣（NM-01）库存12的补货或销售安排", "priority": "中"}]}
+2026-12-15 00:30:23 - agent - WARNING - analysis_tools.py:264 - [analysis] 知识库检索失败: 向量库还没有打开
+2026-12-15 00:30:23 - agent - WARNING - analysis_tools.py:386 - [extract_business_info] JSON 解析失败
+2026-12-15 00:30:51 - agent - INFO - loader.py:26 - 开始加载聊天模型
+2026-12-15 00:30:51 - agent - INFO - loader.py:30 - 开始加载嵌入模型
+2026-12-15 00:30:51 - agent - INFO - loader.py:36 - 开始打开运营知识库
+2026-12-15 00:30:52 - agent - INFO - loader.py:40 - 开始组装商品运营分析助手
+2026-12-15 00:30:52 - agent - INFO - loader.py:45 - 商品运营分析助手已可回复
+2026-12-15 00:30:52 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/东面冲锋衣.txt 内容加载成功
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/西面冲锋衣.txt 内容加载成功
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/DailyShade.txt 内容已经存在于知识库，跳过
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/AirCool_Mesh.txt 内容已经存在于知识库，跳过
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/南面冲锋衣.txt 内容加载成功
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/TrailUV_Pro.txt 内容已经存在于知识库，跳过
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/SunShield.txt 内容已经存在于知识库，跳过
+2026-12-15 00:30:53 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/风险待办规则.txt 内容已经存在于知识库，跳过
+2026-12-15 00:30:54 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/clothing_api/data/ops/东面冲锋衣.txt
+2026-12-15 00:30:54 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/clothing_api/data/ops/西面冲锋衣.txt
+2026-12-15 00:30:55 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/clothing_api/data/ops/南面冲锋衣.txt
+2026-12-15 00:30:55 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-15 00:32:02 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有10条消息，消息如下：
+2026-12-15 00:32:02 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:32:02 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 南面冲锋衣
+2026-12-15 00:32:03 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:32:03 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '南面冲锋衣'}
+2026-12-15 00:32:04 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:32:04 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有12条消息，消息如下：
+2026-12-15 00:32:04 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:32:04 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}
+2026-12-15 00:32:04 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:32:04 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}'}
+2026-12-15 00:32:05 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:32:05 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有14条消息，消息如下：
+2026-12-15 00:32:05 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:32:05 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "商品质量投诉", "level": "中", "reason": "投诉点为拉链易卡，存在已知使用体验问题"}, {"type": "库存风险", "level": "低", "reason": "库存为12，数量偏低"}], "todo_list": [{"content": "核查拉链易卡问题并安排质检或改进", "priority": "高"}, {"content": "确认库存12是否满足销售需求并安排补货", "priority": "中"}]}
+2026-12-15 00:33:34 - agent - INFO - loader.py:26 - 开始加载聊天模型
+2026-12-15 00:33:34 - agent - INFO - loader.py:30 - 开始加载嵌入模型
+2026-12-15 00:33:34 - agent - INFO - loader.py:36 - 开始打开运营知识库
+2026-12-15 00:33:35 - agent - INFO - loader.py:40 - 开始组装商品运营分析助手
+2026-12-15 00:33:35 - agent - INFO - loader.py:45 - 商品运营分析助手已可回复
+2026-12-15 00:33:35 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/东面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/西面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/DailyShade.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/AirCool_Mesh.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/南面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/TrailUV_Pro.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/SunShield.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/风险待办规则.txt 内容已经存在于知识库，跳过
+2026-12-15 00:33:35 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-15 00:34:43 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有12条消息，消息如下：
+2026-12-15 00:34:43 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:34:43 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 冲锋衣
+2026-12-15 00:34:43 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:34:43 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '冲锋衣'}
+2026-12-15 00:34:44 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:34:44 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有14条消息，消息如下：
+2026-12-15 00:34:44 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:34:44 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "products": [{"product_name": "东面冲锋衣", "sku": "DM-01", "arrive_date": "2026-12-22", "stock": "36", "complaint_point": "袖口易进水", "price": "1199", "competitor_price": "北面 Venture轻量 1299", "fabric_note": "两层压胶轻量面料"}, {"product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "price": "899", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}, {"product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}]}
+2026-12-15 00:34:46 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:34:46 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "products": [{"product_name": "东面冲锋衣", "sku": "DM-01", "arrive_date": "2026-12-22", "stock": "36", "complaint_point": "袖口易进水", "price": "1199", "competitor_price": "北面 Venture轻量 1299", "fabric_note": "两层压胶轻量面料"}, {"product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "price": "899", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}, {"product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}]}'}
+2026-12-15 00:34:47 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:34:47 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有16条消息，消息如下：
+2026-12-15 00:34:47 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:34:47 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "客诉风险", "level": "中", "reason": "东面冲锋衣（DM-01）存在“袖口易进水”的集中客诉点"}, {"type": "客诉风险", "level": "中", "reason": "南面冲锋衣（NM-01）存在“拉链易卡”的集中客诉点"}, {"type": "库存风险", "level": "中", "reason": "南面冲锋衣（NM-01）库存仅12件，低于东面冲锋衣36件和西面冲锋衣64件"}], "todo_list": [{"content": "针对东面冲锋衣（DM-01）袖口易进水问题，核查并跟进袖口防水工艺改进或客诉处理方案", "priority": "中"}, {"content": "针对南面冲锋衣（NM-01）拉链易卡问题，核查拉链质量并跟进改进或客诉处理方案", "priority": "中"}, {"content": "关注南面冲锋衣（NM-01）库存仅12件的情况，评估补货需求", "priority": "中"}]}
+2026-12-15 00:35:23 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有14条消息，消息如下：
+2026-12-15 00:35:23 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:35:23 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 南面冲锋衣到货日期为今年12月30日
+2026-12-15 00:35:24 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:35:24 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '南面冲锋衣到货日期为今年12月30日'}
+2026-12-15 00:35:25 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:35:25 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有16条消息，消息如下：
+2026-12-15 00:35:25 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:35:25 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "今年12月30日", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}
+2026-12-15 00:35:25 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:35:25 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "今年12月30日", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}'}
+2026-12-15 00:35:26 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:35:26 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有18条消息，消息如下：
+2026-12-15 00:35:26 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:35:26 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "商品质量投诉", "level": "中", "reason": "投诉点为拉链易卡，存在已知使用体验问题"}, {"type": "到货日期不一致", "level": "中", "reason": "结构化数据到货日期为今年12月30日，知识库资料为2026-12-18，两者不一致"}], "todo_list": [{"content": "核实并统一到货日期（今年12月30日与2026-12-18不一致）", "priority": "高"}, {"content": "针对拉链易卡投诉点进行质量排查或改进", "priority": "中"}]}
+2026-12-15 00:36:32 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有16条消息，消息如下：
+2026-12-15 00:36:32 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:36:32 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 冲锋衣
+2026-12-15 00:36:32 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-15 00:36:32 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '冲锋衣'}
+2026-12-15 00:36:33 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-15 00:36:33 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有18条消息，消息如下：
+2026-12-15 00:36:33 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:36:33 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "products": [{"product_name": "东面冲锋衣", "sku": "DM-01", "arrive_date": "2026-12-22", "stock": "36", "complaint_point": "袖口易进水", "price": "1199", "competitor_price": "北面 Venture轻量 1299", "fabric_note": "两层压胶轻量面料"}, {"product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "price": "899", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}, {"product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}]}
+2026-12-15 00:36:34 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-15 00:36:34 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "products": [{"product_name": "东面冲锋衣", "sku": "DM-01", "arrive_date": "2026-12-22", "stock": "36", "complaint_point": "袖口易进水", "price": "1199", "competitor_price": "北面 Venture轻量 1299", "fabric_note": "两层压胶轻量面料"}, {"product_name": "西面冲锋衣", "sku": "XM-01", "arrive_date": "2026-12-28", "stock": "64", "complaint_point": "暂无集中客诉", "price": "899", "competitor_price": "北面 Apex软壳 999", "fabric_note": "弹力软壳，防泼水"}, {"product_name": "南面冲锋衣", "sku": "NM-01", "arrive_date": "2026-12-18", "stock": "12", "complaint_point": "拉链易卡", "price": "1499", "competitor_price": "北面 1990山岳硬壳 1599", "fabric_note": "三层压胶硬壳，全压胶接缝"}]}'}
+2026-12-15 00:36:35 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-15 00:36:35 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有20条消息，消息如下：
+2026-12-15 00:36:35 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-15 00:36:35 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "客诉风险", "level": "中", "reason": "东面冲锋衣（DM-01）存在“袖口易进水”的集中客诉点"}, {"type": "客诉风险", "level": "中", "reason": "南面冲锋衣（NM-01）存在“拉链易卡”的集中客诉点"}, {"type": "库存风险", "level": "中", "reason": "南面冲锋衣（NM-01）库存仅12件，为三款中最低"}], "todo_list": [{"content": "针对东面冲锋衣（DM-01）袖口易进水问题，核查袖口工艺并准备客诉应对说明", "priority": "中"}, {"content": "针对南面冲锋衣（NM-01）拉链易卡问题，核查拉链质量并准备客诉应对说明", "priority": "中"}, {"content": "关注南面冲锋衣（NM-01）库存（12件），评估补货需求", "priority": "中"}]}
+2026-12-15 00:44:11 - agent - WARNING - analysis_tools.py:264 - [analysis] 知识库检索失败: 向量库还没有打开
+2026-12-15 00:44:11 - agent - WARNING - analysis_tools.py:456 - [extract_business_info] JSON 解析失败
+2026-12-15 00:44:28 - agent - INFO - loader.py:26 - 开始加载聊天模型
+2026-12-15 00:44:29 - agent - INFO - loader.py:30 - 开始加载嵌入模型
+2026-12-15 00:44:29 - agent - INFO - loader.py:36 - 开始打开运营知识库
+2026-12-15 00:44:29 - agent - INFO - loader.py:40 - 开始组装商品运营分析助手
+2026-12-15 00:44:29 - agent - INFO - loader.py:45 - 商品运营分析助手已可回复
+2026-12-15 00:44:29 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/东面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/西面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/DailyShade.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/AirCool_Mesh.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/南面冲锋衣.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/TrailUV_Pro.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/SunShield.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/ops/风险待办规则.txt 内容已经存在于知识库，跳过
+2026-12-15 00:44:29 - agent - INFO - agent_tools.py:119 - 资料文件同步结束

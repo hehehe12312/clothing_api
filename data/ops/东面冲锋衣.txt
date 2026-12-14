@@ -3,5 +3,6 @@ sku：DM-01
 arrive_date：2026-12-22
 stock：36
 complaint_point：袖口易进水
+price：1199
 competitor_price：北面 Venture轻量 1299
 fabric_note：两层压胶轻量面料

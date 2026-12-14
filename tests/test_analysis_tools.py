@@ -180,10 +180,19 @@ class AnalysisToolTests(unittest.TestCase):
 
         payload = json.loads(extract_business_fields(source, complete, lambda _query: record))
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["stock"], "99")
+        self.assertEqual(payload["stock"], "12")
         self.assertEqual(payload["sku"], "SS-PRO")
         self.assertEqual(payload["complaint_point"], "拉链易卡")
         self.assertEqual(payload["fabric_note"], "三层压胶硬壳，全压胶接缝")
+        self.assertEqual(payload["mismatches"], [
+            {
+                "field": "stock",
+                "label": "库存",
+                "product_name": "StormShield Pro 硬壳冲锋衣",
+                "catalog": "12",
+                "received": "99",
+            }
+        ])
 
     def test_summary_lines_still_fill_empty_fields(self):
         from agent.tools.analysis_tools import extract_business_fields
@@ -215,14 +224,17 @@ class AnalysisToolTests(unittest.TestCase):
             {
                 "ok": True,
                 "products": [
-                    {"product_name": "甲冲锋衣", "sku": "A-1", "stock": "1"},
-                    {"product_name": "乙冲锋衣", "sku": "B-2", "stock": "2"},
+                    {"product_name": "甲冲锋衣", "sku": "A-1", "stock": "1", "price": "1499", "competitor_price": "北面 1599"},
+                    {"product_name": "乙冲锋衣", "sku": "B-2", "stock": "2", "price": "899元", "competitor_price": "北面 999"},
                 ],
             }
         )
         self.assertIn("- 商品名称：甲冲锋衣、乙冲锋衣", text)
         self.assertIn("- SKU：A-1、B-2", text)
         self.assertIn("- 库存：1、2", text)
+        self.assertIn("- 价钱：1499元、899元", text)
+        self.assertIn("- 竞品价：北面 1599元、北面 999元", text)
+        self.assertNotIn("未提供元", text)
         self.assertIn("- 到货日期：未提供、未提供", text)
         self.assertEqual(text.count("- 商品名称："), 1)
 
@@ -236,6 +248,7 @@ class AnalysisToolTests(unittest.TestCase):
         self.assertEqual(payload["product_name"], "东面冲锋衣")
         self.assertEqual(payload["sku"], "DM-01")
         self.assertEqual(payload["stock"], "36")
+        self.assertEqual(payload["price"], "1199")
         self.assertEqual(payload["competitor_price"], "北面 Venture轻量 1299")
         self.assertNotIn("products", payload)
 
@@ -249,6 +262,59 @@ class AnalysisToolTests(unittest.TestCase):
         named = json.loads(extract_business_fields("西面冲锋衣", complete_short_name, lambda _query: ""))
         self.assertEqual(named["product_name"], "西面冲锋衣")
         self.assertEqual(named["sku"], "XM-01")
+        self.assertEqual(named["price"], "899")
+        self.assertEqual(named["arrive_date"], "2026-12-28")
+
+    def test_arrived_statement_keeps_catalog_date_and_records_mismatch(self):
+        from datetime import date
+
+        from agent.tools.analysis_tools import extract_business_fields, format_product_report
+
+        def complete(_prompt: str) -> str:
+            return '{"ok": false, "error": "insufficient", "message": "资料不足"}'
+
+        payload = json.loads(extract_business_fields("西面冲锋衣已到货", complete, lambda _query: ""))
+        self.assertEqual(payload["product_name"], "西面冲锋衣")
+        self.assertEqual(payload["sku"], "XM-01")
+        self.assertEqual(payload["arrive_date"], "2026-12-28")
+        self.assertEqual(payload["mismatches"][0]["received"], date.today().isoformat())
+        report = format_product_report(payload, {"risk_list": [], "todo_list": []})
+        self.assertIn("- 到货日期：2026-12-28", report)
+        self.assertIn(f"收到信息为{date.today().isoformat()}", report)
+        self.assertIn("## 风险清单", report)
+        self.assertIn("## 待办清单", report)
+        self.assertIn("未改表", report)
+        self.assertIn("核实西面冲锋衣到货日期", report)
+
+    def test_fragment_message_keeps_catalog_table(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        source = "供应商微信：冲锋衣新品-01，12月30到仓80件，袖口进水，竞品北面某款 1599"
+
+        def complete(_prompt: str) -> str:
+            return json.dumps(
+                {
+                    "ok": True,
+                    "product_name": "冲锋衣",
+                    "sku": "新品-01",
+                    "arrive_date": "12月30",
+                    "stock": "80",
+                    "complaint_point": "袖口进水",
+                    "competitor_price": "北面某款 1599",
+                    "fabric_note": None,
+                },
+                ensure_ascii=False,
+            )
+
+        payload = json.loads(extract_business_fields(source, complete, lambda _query: ""))
+        self.assertTrue(payload["ok"])
+        names = [item["product_name"] for item in payload["products"]]
+        self.assertEqual(set(names), {"南面冲锋衣", "东面冲锋衣", "西面冲锋衣"})
+        self.assertTrue(all(item["stock"] != "80" for item in payload["products"]))
+        received = {item["label"]: item["received"] for item in payload["mismatches"]}
+        self.assertEqual(received["库存"], "80")
+        self.assertEqual(received["到货日期"], "12月30")
+        self.assertNotIn("80", [item["stock"] for item in payload["products"]])
 
     def test_shell_category_lists_every_shell_jacket(self):
         from agent.tools.analysis_tools import extract_business_fields
@@ -261,6 +327,8 @@ class AnalysisToolTests(unittest.TestCase):
         self.assertEqual(set(names), {"南面冲锋衣", "东面冲锋衣", "西面冲锋衣"})
         self.assertTrue(all(item["sku"] for item in payload["products"]))
         self.assertTrue(all(str(item["competitor_price"]).startswith("北面") for item in payload["products"]))
+        prices = {item["product_name"]: item["price"] for item in payload["products"]}
+        self.assertEqual(prices, {"南面冲锋衣": "1499", "东面冲锋衣": "1199", "西面冲锋衣": "899"})
         self.assertFalse(any("防晒衣" in name for name in names))
 
     def test_knowledge_is_ignored_when_product_is_not_in_source(self):

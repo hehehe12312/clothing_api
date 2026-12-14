@@ -1,5 +1,6 @@
 import json
 import re
+from datetime import date
 
 from langchain.tools import ToolRuntime
 from langchain_core.tools import tool
@@ -12,6 +13,7 @@ FIELDS = (
     "arrive_date",
     "stock",
     "complaint_point",
+    "price",
     "competitor_price",
     "fabric_note",
 )
@@ -21,6 +23,7 @@ _ALIASES = {
     "arrive_date": ("arrive_date", "到货日期", "到货时间"),
     "stock": ("stock", "库存"),
     "complaint_point": ("complaint_point", "投诉点", "客诉"),
+    "price": ("price", "价钱", "售价", "价格"),
     "competitor_price": ("competitor_price", "竞品价", "竞品价格"),
     "fabric_note": ("fabric_note", "面料说明", "面料"),
 }
@@ -98,7 +101,7 @@ def _complete_with_model(prompt: str) -> str:
 
 
 _OPS_LINE = re.compile(
-    r"^(?:[-*]\s*)?(商品名称|sku|arrive_date|到货日期|stock|库存|complaint_point|投诉点|客诉|competitor_price|竞品价|竞品价格|fabric_note|面料说明|面料)\s*[:：]\s*(.+)$",
+    r"^(?:[-*]\s*)?(商品名称|sku|arrive_date|到货日期|stock|库存|complaint_point|投诉点|客诉|price|价钱|售价|价格|competitor_price|竞品价|竞品价格|fabric_note|面料说明|面料)\s*[:：]\s*(.+)$",
     re.IGNORECASE,
 )
 _OPS_KEYS = {
@@ -111,6 +114,10 @@ _OPS_KEYS = {
     "complaint_point": "complaint_point",
     "投诉点": "complaint_point",
     "客诉": "complaint_point",
+    "price": "price",
+    "价钱": "price",
+    "售价": "price",
+    "价格": "price",
     "competitor_price": "competitor_price",
     "竞品价": "competitor_price",
     "竞品价格": "competitor_price",
@@ -270,13 +277,13 @@ def _apply_ops_record(fields: dict[str, str | None], record: dict[str, str]) -> 
 def _extract_prompt(text: str) -> str:
     return (
         "只根据下面的运营原文提取字段，输出一个 JSON 对象，不要输出其他文字。\n"
-        "字段只能是 product_name、sku、arrive_date、stock、complaint_point、competitor_price、fabric_note。\n"
+        "字段只能是 product_name、sku、arrive_date、stock、complaint_point、price、competitor_price、fabric_note。\n"
         "原文里没有写明的字段必须为 null。禁止编造、禁止推测、禁止把原文没有的数字或名称补进去。\n"
         "原文没有足够商品运营信息时，只输出"
         ' {"ok": false, "error": "insufficient", "message": "资料不足"}。\n'
         "能抽到至少一项时，输出"
         ' {"ok": true, "product_name": null, "sku": null, "arrive_date": null, '
-        '"stock": null, "complaint_point": null, "competitor_price": null, "fabric_note": null}，'
+        '"stock": null, "complaint_point": null, "price": null, "competitor_price": null, "fabric_note": null}，'
         "并把原文中明确出现的值填进对应字段，值必须是原文里的连续文字。\n\n"
         f"原文：\n{text}"
     )
@@ -294,6 +301,90 @@ def _catalog_for(source: str, context: str) -> list[dict[str, str]]:
     return _dedupe_records([*load_ops_catalog(), *parse_ops_records(context)])
 
 
+_CONCRETE_FIELDS = (
+    "sku",
+    "arrive_date",
+    "stock",
+    "complaint_point",
+    "price",
+    "competitor_price",
+    "fabric_note",
+)
+
+
+def _source_carries_facts(fields: dict[str, str | None], matched: list[dict[str, str]]) -> bool:
+    """原文里的具体字段优先出表。仅有「冲锋衣」这类品类碎片时仍走资料库。"""
+    if any(fields.get(key) for key in _CONCRETE_FIELDS):
+        return True
+    name = fields.get("product_name")
+    if not name:
+        return False
+    return not any(
+        name != (record.get("product_name") or "") and name in (record.get("product_name") or "")
+        for record in matched
+    )
+
+
+def _arrived_today(source: str) -> str | None:
+    if re.search(r"已到货|已经到货|今日到货|今天到货|到货了|已到仓|到仓了", source or ""):
+        return date.today().isoformat()
+    return None
+
+
+def _received_fields(source: str, source_fields: dict[str, str | None]) -> dict[str, str | None]:
+    received = dict(source_fields)
+    stated = _as_text(received.get("arrive_date"))
+    today = _arrived_today(source)
+    if today and not (stated and re.search(r"\d", stated)):
+        received["arrive_date"] = today
+    return received
+
+
+def _same_fact(field: str, catalog: str, received: str) -> bool:
+    left = re.sub(r"\s+", "", catalog)
+    right = re.sub(r"\s+", "", received)
+    if left == right:
+        return True
+    if field in ("stock", "price"):
+        left_digits = re.sub(r"\D", "", left)
+        right_digits = re.sub(r"\D", "", right)
+        return bool(left_digits) and left_digits == right_digits
+    return False
+
+
+def _mismatches_for(
+    catalog_fields: dict[str, str | None],
+    received: dict[str, str | None],
+    product_name: str,
+) -> list[dict[str, str]]:
+    found = []
+    for key, label in _FIELD_LABELS:
+        if key == "product_name":
+            continue
+        incoming = _as_text(received.get(key))
+        if not incoming:
+            continue
+        current = _as_text(catalog_fields.get(key))
+        if current and _same_fact(key, current, incoming):
+            continue
+        found.append(
+            {
+                "field": key,
+                "label": label,
+                "product_name": product_name,
+                "catalog": current or "未提供",
+                "received": incoming,
+            }
+        )
+    return found
+
+
+def _catalog_only(record: dict[str, str]) -> dict[str, str | None]:
+    fields = {key: None for key in FIELDS}
+    _apply_ops_record(fields, record)
+    return fields
+
+
 def _result_from_matches(
     source: str,
     context: str,
@@ -302,22 +393,52 @@ def _result_from_matches(
     matched = matched_ops_records(source, _catalog_for(source, context))
     if not matched:
         return None
+    received = _received_fields(source, source_fields)
     if len(matched) == 1:
-        fields = dict(source_fields)
-        record_name = _as_text(matched[0].get("product_name"))
-        stated_name = fields.get("product_name")
-        if record_name and stated_name and stated_name != record_name and stated_name in record_name:
-            fields["product_name"] = None
-        _apply_ops_record(fields, matched[0])
+        fields = _catalog_only(matched[0])
         if not any(fields.values()):
             return None
-        return json.dumps({"ok": True, **fields}, ensure_ascii=False)
+        payload = {"ok": True, **fields}
+        mismatches = _mismatches_for(fields, received, _as_text(fields.get("product_name")) or "")
+        if mismatches:
+            payload["mismatches"] = mismatches
+        return json.dumps(payload, ensure_ascii=False)
     products = []
     for record in matched:
-        fields = {key: None for key in FIELDS}
-        _apply_ops_record(fields, record)
-        products.append(fields)
-    return json.dumps({"ok": True, "products": products}, ensure_ascii=False)
+        fields = _catalog_only(record)
+        if any(fields.values()):
+            products.append(fields)
+    if not products:
+        return None
+    payload = {"ok": True, "products": products}
+    if _source_carries_facts(received, matched):
+        names = "、".join(_as_text(item.get("product_name")) or "" for item in products)
+        mismatches = []
+        for key, label in _FIELD_LABELS:
+            if key == "product_name":
+                continue
+            incoming = _as_text(received.get(key))
+            if not incoming:
+                continue
+            current_values = [
+                value
+                for value in (_as_text(item.get(key)) for item in products)
+                if value
+            ]
+            if current_values and all(_same_fact(key, value, incoming) for value in current_values):
+                continue
+            mismatches.append(
+                {
+                    "field": key,
+                    "label": label,
+                    "product_name": names,
+                    "catalog": "、".join(current_values) if current_values else "未提供",
+                    "received": incoming,
+                }
+            )
+        if mismatches:
+            payload["mismatches"] = mismatches
+    return json.dumps(payload, ensure_ascii=False)
 
 
 def extract_business_fields(text: str, complete, search=None) -> str:
@@ -350,9 +471,51 @@ _FIELD_LABELS = (
     ("arrive_date", "到货日期"),
     ("stock", "库存"),
     ("complaint_point", "投诉点"),
+    ("price", "价钱"),
     ("competitor_price", "竞品价"),
     ("fabric_note", "面料说明"),
 )
+
+
+def _with_yuan(value: str) -> str:
+    text = value.strip()
+    if not text or text == "未提供" or text.endswith("元"):
+        return text
+    return f"{text}元"
+
+
+def _mismatch_items(extract_payload: dict) -> tuple[list[dict], list[dict]]:
+    raw = extract_payload.get("mismatches")
+    if not isinstance(raw, list):
+        return [], []
+    risks = []
+    todos = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        label = _as_text(item.get("label"))
+        received = _as_text(item.get("received"))
+        if not label or not received:
+            continue
+        product = _as_text(item.get("product_name")) or "该商品"
+        catalog = _as_text(item.get("catalog")) or "未提供"
+        if item.get("field") in ("price", "competitor_price"):
+            catalog = _with_yuan(catalog)
+            received = _with_yuan(received)
+        risks.append(
+            {
+                "type": "资料不符",
+                "level": "中",
+                "reason": f"{product}{label}原表为{catalog}，收到信息为{received}，未改表",
+            }
+        )
+        todos.append(
+            {
+                "content": f"核实{product}{label}：原表{catalog}，收到信息{received}",
+                "priority": "中",
+            }
+        )
+    return risks, todos
 
 
 def format_product_report(extract_payload: dict, risk_payload: dict | None = None) -> str:
@@ -363,25 +526,30 @@ def format_product_report(extract_payload: dict, risk_payload: dict | None = Non
     usable = [product for product in products if isinstance(product, dict)]
     for key, label in _FIELD_LABELS:
         values = [_as_text(product.get(key)) or "未提供" for product in usable]
+        if key in ("price", "competitor_price"):
+            values = [_with_yuan(value) for value in values]
         if values:
             lines.append(f"- {label}：{'、'.join(values)}")
+    mismatch_risks, mismatch_todos = _mismatch_items(extract_payload)
     lines.extend(["", "## 风险清单"])
-    risks = (risk_payload or {}).get("risk_list") if isinstance(risk_payload, dict) else None
+    risks = list(mismatch_risks)
+    extra_risks = (risk_payload or {}).get("risk_list") if isinstance(risk_payload, dict) else None
+    if isinstance(extra_risks, list):
+        risks.extend(item for item in extra_risks if isinstance(item, dict))
     if not risks:
         lines.append("无")
     else:
         for item in risks:
-            if not isinstance(item, dict):
-                continue
             lines.append(f"- {item.get('type', '')}（{item.get('level', '')}）：{item.get('reason', '')}")
     lines.extend(["", "## 待办清单"])
-    todos = (risk_payload or {}).get("todo_list") if isinstance(risk_payload, dict) else None
+    todos = list(mismatch_todos)
+    extra_todos = (risk_payload or {}).get("todo_list") if isinstance(risk_payload, dict) else None
+    if isinstance(extra_todos, list):
+        todos.extend(item for item in extra_todos if isinstance(item, dict))
     if not todos:
         lines.append("无")
     else:
         for item in todos:
-            if not isinstance(item, dict):
-                continue
             lines.append(f"- {item.get('content', '')}（优先级：{item.get('priority', '')}）")
     return "\n".join(lines).strip()
 
@@ -396,7 +564,8 @@ def _risk_prompt(structured: str, knowledge: str = "") -> str:
         '"todo_list":[{"content":"","priority":""}]}\n'
         "type、level、reason、content、priority 都必须有内容，缺任何一项就不要输出该条。\n"
         "只能依据 JSON 里非 null 的字段，以及知识库里明确写出的规则下结论。"
-        "没有依据就输出空数组，禁止编造原文和知识库里不存在的事实。\n"
+        "没有依据就输出空数组，禁止编造原文和知识库里不存在的事实。"
+        "mismatches 里的差异由系统单独写入风险和待办，不要再输出资料不符。\n"
         "level 和 priority 只用高、中、低。\n"
         f"{reference}\n"
         f"结构化数据：\n{structured}"
@@ -468,7 +637,7 @@ def analyze_risks_and_todos(structured: str, complete, search=None) -> str:
 
 @tool(
     description=(
-        "从原始零散运营文本抽取商品名称、sku、到货日期、库存、投诉点、竞品价、面料说明。"
+        "从原始零散运营文本抽取商品名称、sku、到货日期、库存、投诉点、价钱、竞品价、面料说明。"
         "只接收原文。信息不足或 JSON 解析失败时返回失败标记，禁止编造。"
     )
 )
