@@ -1,0 +1,43 @@
+2026-12-14 18:34:44 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-14 18:34:45 - agent - ERROR - loader.py:17 - 嵌入模型失败: deadlock detected by _ModuleLock('openai.resources.chat') at 6418957520
+2026-12-14 18:35:40 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-14 18:35:40 - agent - INFO - loader.py:35 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-14 18:35:41 - agent - INFO - loader.py:40 - 向量库索引已打开，开始组装客服
+2026-12-14 18:35:41 - agent - INFO - loader.py:45 - 基础客服已可回复
+2026-12-14 18:35:41 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/clothing_api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-14 18:35:41 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-14 19:30:11 - agent - WARNING - analysis_tools.py:122 - [extract_business_info] JSON 解析失败
+2026-12-14 19:30:43 - agent - INFO - loader.py:26 - 开始加载聊天模型
+2026-12-14 19:30:44 - agent - INFO - loader.py:35 - 开始组装商品运营分析助手
+2026-12-14 19:30:44 - agent - INFO - loader.py:40 - 商品运营分析助手已可回复
+2026-12-14 19:30:52 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有1条消息，消息如下：
+2026-12-14 19:30:52 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-14 19:30:52 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 今天天气不错
+2026-12-14 19:30:53 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-14 19:30:53 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '今天天气不错'}
+2026-12-14 19:30:54 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-14 19:30:54 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有3条消息，消息如下：
+2026-12-14 19:30:54 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-14 19:30:54 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": false, "error": "insufficient", "message": "资料不足"}
+2026-12-14 19:31:09 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有1条消息，消息如下：
+2026-12-14 19:31:09 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-14 19:31:09 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 山脊冲锋衣，SKU：SS-100，12月20日到货，库存12，客诉拉链易卡，竞品价399，面料是防水面料
+2026-12-14 19:31:09 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: extract_business_info
+2026-12-14 19:31:09 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'text': '山脊冲锋衣，SKU：SS-100，12月20日到货，库存12，客诉拉链易卡，竞品价399，面料是防水面料'}
+2026-12-14 19:31:10 - agent - INFO - middleware.py:24 - [tool monitor]工具extract_business_info调用成功
+2026-12-14 19:31:10 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有3条消息，消息如下：
+2026-12-14 19:31:10 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-14 19:31:10 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"ok": true, "product_name": "山脊冲锋衣", "sku": "SS-100", "arrive_date": "12月20日", "stock": "12", "complaint_point": "拉链易卡", "competitor_price": "399", "fabric_note": "防水面料"}
+2026-12-14 19:31:11 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: risk_and_todo_analysis
+2026-12-14 19:31:11 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'structured_data': '{"ok": true, "product_name": "山脊冲锋衣", "sku": "SS-100", "arrive_date": "12月20日", "stock": "12", "complaint_point": "拉链易卡", "competitor_price": "399", "fabric_note": "防水面料"}'}
+2026-12-14 19:31:12 - agent - INFO - middleware.py:24 - [tool monitor]工具risk_and_todo_analysis调用成功
+2026-12-14 19:31:12 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有5条消息，消息如下：
+2026-12-14 19:31:12 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-14 19:31:12 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: {"risk_list": [{"type": "库存风险", "level": "中", "reason": "库存仅12件，且到货日期为12月20日，存在断货或补货不及时的风险"}, {"type": "质量风险", "level": "中", "reason": "投诉点为拉链易卡，存在产品质量或使用体验问题"}, {"type": "价格竞争风险", "level": "中", "reason": "竞品价格为399，存在价格竞争压力"}], "todo_list": [{"content": "核实拉链易卡问题并安排质量排查或改进", "priority": "高"}, {"content": "确认12月20日到货计划并评估12件库存的补货需求", "priority": "中"}, {"content": "结合竞品价格399评估本品定价策略", "priority": "中"}]}

@@ -1,0 +1,123 @@
+2026-12-09 22:24:49 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 22:24:49 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 22:24:50 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 22:24:50 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 22:24:50 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:24:50 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 22:25:07 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 22:25:07 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 22:25:08 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 22:25:08 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 22:25:08 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:08 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 22:25:19 - agent - WARNING - main.py:250 - [image] 图片识别失败: 400 Client Error: Bad Request for url: https://api.siliconflow.cn/v1/chat/completions
+2026-12-09 22:25:54 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 22:25:54 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 22:25:54 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 22:25:54 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 22:25:54 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:25:54 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 22:26:55 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有4条消息，消息如下：
+2026-12-09 22:26:55 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-09 22:26:55 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 我在深圳 身高160 体重49kg
+2026-12-09 22:26:57 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: get_weather
+2026-12-09 22:26:57 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'city': '深圳'}
+2026-12-09 22:26:57 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: rag_summarize
+2026-12-09 22:26:57 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'query': '冲锋衣 防晒衣 参数 适用温度 防水 透气 尺码表 身高160 体重49'}
+2026-12-09 22:26:58 - agent - INFO - middleware.py:24 - [tool monitor]工具get_weather调用成功
+2026-12-09 22:26:59 - agent - INFO - middleware.py:24 - [tool monitor]工具rag_summarize调用成功
+2026-12-09 22:26:59 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有7条消息，消息如下：
+2026-12-09 22:26:59 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-09 22:26:59 - agent - INFO - middleware.py:48 - [log_before_model][ToolMessage]: 根据身高160cm、体重49kg，按体重优先原则推荐S码（48～57kg对应S码），身高160cm在S码身高区间158～168cm内，尺码合适。防晒衣单穿选S码即可；冲锋衣若内搭厚衣物可考虑大一码。冲锋衣参数：StormShield Pro防水20000mm、透气10000g/m²/24h、适用0℃～15℃；TrailGuard Lite防水10000mm、透气8000g/m²/24h、适用8℃～20℃；AlpinePeak防水25000mm、透气15000g/m²/24h、适用-5℃～10℃；CityRain Softshell防水5000mm防泼水、透气12000g/m²/24h、适用10℃～18℃。防晒衣SunShield UPF50+、冰感聚酯纤维、适用25℃～38℃。具体选哪款需结合当天温度、降雨和紫外线情况，每次只推荐1款最匹配型号。
+2026-12-09 22:28:48 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 22:28:48 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 22:28:49 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 22:28:49 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 22:28:49 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:28:49 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 22:31:43 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 22:31:43 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 22:31:44 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 22:31:44 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 22:31:44 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:31:44 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 22:35:28 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 22:35:28 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 22:35:29 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 22:35:29 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 22:35:29 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 22:35:29 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 23:00:32 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 23:00:33 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 23:00:33 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 23:00:33 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 23:00:33 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 23:00:33 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 23:25:37 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-09 23:25:37 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-09 23:25:38 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-09 23:25:38 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-09 23:25:38 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-09 23:25:38 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-09 23:28:15 - agent - INFO - middleware.py:40 - [log_before_model]: 即将调用模型，带有6条消息，消息如下：
+2026-12-09 23:28:15 - agent - INFO - middleware.py:41 - [log_before_model]: ----------省略已输出内容----------
+2026-12-09 23:28:15 - agent - INFO - middleware.py:48 - [log_before_model][HumanMessage]: 解析
+
+这张图片里看到的内容：
+这张图片中没有衣服、吊牌文字或破损相关的内容。图片展示的是从飞机舷窗拍摄的机翼和云层，背景是日出或日落时分的绚丽天空。机翼尾部有红色涂装，但这是飞机的外观设计，不属于衣物或吊牌。图片中未出现任何与服装或商品标签相关的信息，也没有任何破损迹象。

@@ -1,0 +1,112 @@
+2026-12-03 17:54:07 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-03 17:54:07 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-03 17:54:08 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-03 17:54:08 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-03 17:54:08 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-03 17:54:13 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容加载成功
+2026-12-03 17:54:14 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容加载成功
+2026-12-03 17:54:15 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容加载成功
+2026-12-03 17:54:15 - agent - WARNING - factory.py:46 - [Voyage]限流，22s 后重试 (1/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:54:38 - agent - WARNING - factory.py:46 - [Voyage]限流，27s 后重试 (2/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:55:06 - agent - WARNING - factory.py:46 - [Voyage]限流，32s 后重试 (3/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:55:39 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容加载成功
+2026-12-03 17:55:40 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容加载成功
+2026-12-03 17:55:41 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容加载成功
+2026-12-03 17:55:48 - agent - WARNING - factory.py:46 - [Voyage]限流，22s 后重试 (1/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:56:10 - agent - WARNING - factory.py:46 - [Voyage]限流，27s 后重试 (2/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:56:38 - agent - WARNING - factory.py:46 - [Voyage]限流，32s 后重试 (3/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:57:13 - agent - INFO - vector_store.py:92 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容加载成功
+2026-12-03 17:57:17 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt
+2026-12-03 17:57:20 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt
+2026-12-03 17:57:23 - agent - WARNING - factory.py:46 - [Voyage]限流，22s 后重试 (1/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:57:46 - agent - WARNING - factory.py:46 - [Voyage]限流，27s 后重试 (2/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:58:14 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt
+2026-12-03 17:58:18 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt
+2026-12-03 17:58:21 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt
+2026-12-03 17:58:23 - agent - WARNING - factory.py:46 - [Voyage]限流，22s 后重试 (1/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:58:45 - agent - WARNING - factory.py:46 - [Voyage]限流，27s 后重试 (2/6): You have not yet added your payment method in the billing page and will have reduced rate limits of 3 RPM and 10K TPM. To unlock our standard rate limits, please add a payment method in the billing page for the appropriate organization in the user dashboard (https://dashboard.voyageai.com/). Even with payment methods entered, the free tokens (200M tokens for Voyage series 3) will still apply. After adding a payment method, you should see your rate limits increase after several minutes. See our pricing docs (https://docs.voyageai.com/docs/pricing) for the free tokens for your model.
+2026-12-03 17:59:16 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt
+2026-12-03 17:59:19 - agent - INFO - agent_tools.py:118 - 已写入资料摘要: /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt
+2026-12-03 17:59:19 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-03 18:40:49 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有2条消息，消息如下：
+2026-12-03 18:40:49 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 18:40:49 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
+2026-12-03 18:40:54 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有4条消息，消息如下：
+2026-12-03 18:40:54 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 18:40:54 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 你好
+2026-12-03 18:45:47 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有6条消息，消息如下：
+2026-12-03 18:45:47 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 18:45:47 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
+2026-12-03 18:58:16 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有2条消息，消息如下：
+2026-12-03 18:58:16 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 18:58:16 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
+2026-12-03 21:05:02 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有4条消息，消息如下：
+2026-12-03 21:05:02 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 21:05:02 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 你好
+2026-12-03 21:12:45 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有2条消息，消息如下：
+2026-12-03 21:12:45 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 21:12:45 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
+2026-12-03 21:49:12 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有2条消息，消息如下：
+2026-12-03 21:49:12 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 21:49:12 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
+2026-12-03 22:08:32 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有2条消息，消息如下：
+2026-12-03 22:08:32 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:08:32 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
+2026-12-03 22:35:08 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有4条消息，消息如下：
+2026-12-03 22:35:08 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:35:08 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 你好
+2026-12-03 22:35:20 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有6条消息，消息如下：
+2026-12-03 22:35:20 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:35:20 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 我在北京
+2026-12-03 22:35:21 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: get_weather
+2026-12-03 22:35:21 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: rag_summarize
+2026-12-03 22:35:21 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'query': '冲锋衣 防晒衣 参数 适用温度 防水 透气'}
+2026-12-03 22:35:21 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'city': '北京'}
+2026-12-03 22:35:22 - agent - INFO - middleware.py:24 - [tool monitor]工具get_weather调用成功
+2026-12-03 22:35:26 - agent - INFO - middleware.py:24 - [tool monitor]工具rag_summarize调用成功
+2026-12-03 22:35:26 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有9条消息，消息如下：
+2026-12-03 22:35:26 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:35:26 - agent - INFO - middleware.py:45 - [log_before_model][ToolMessage]: 本店冲锋衣按型号区分参数与适用温度：StormShield Pro 硬壳冲锋衣防水20000mm、透气10000g/m²/24h，适用0℃～15℃，适合中到大雨、徒步登山及通勤防雨；TrailGuard Lite 轻量冲锋衣防水10000mm、透气8000g/m²/24h，适用8℃～20℃，适合小雨、春秋徒步与城市通勤；AlpinePeak 高山冲锋衣防水25000mm、透气15000g/m²/24h，适用-5℃～10℃，适合高海拔、强风暴雨及冬季户外；CityRain Softshell 软壳冲锋衣防水5000mm（防泼水）、透气12000g/m²/24h，适用10℃～18℃，适合微雨阴天与日常通勤，防水弱于硬壳。防晒衣方面，SunShield UPF50+ 防晒衣 UPF50+，适用25℃～38℃，适合强紫外线晴天户外，但防晒衣不能当雨衣，仅轻微防泼水，不建议作为雨天唯一外穿，小雨需尽快躲雨或加穿冲锋衣，中到大雨必须换硬壳冲锋衣。选购时建议结合当天温度、降雨与紫外线情况，每次只推荐1款最匹配型号；若需更具体的尺码或售后信息，资料不足，建议转人工客服。
+2026-12-03 22:37:32 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有8条消息，消息如下：
+2026-12-03 22:37:32 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:37:32 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 穿啥
+2026-12-03 22:37:42 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有10条消息，消息如下：
+2026-12-03 22:37:42 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:37:42 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 190 80kg
+2026-12-03 22:37:43 - agent - INFO - middleware.py:20 - [tool monitor]执行工具: rag_summarize
+2026-12-03 22:37:43 - agent - INFO - middleware.py:21 - [tool monitor]参数: {'query': '冲锋衣 防晒衣 参数 适用温度 防水 透气 尺码表 身高190 体重80'}
+2026-12-03 22:37:49 - agent - INFO - middleware.py:24 - [tool monitor]工具rag_summarize调用成功
+2026-12-03 22:37:49 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有12条消息，消息如下：
+2026-12-03 22:37:49 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:37:49 - agent - INFO - middleware.py:45 - [log_before_model][ToolMessage]: 根据您提供的身高190cm、体重80kg，按体重优先原则对应L码（69～80kg），但您的身高190cm已超过L码身高上限182cm，属于偏高偏瘦情况，主码仍为L码，合身选L码、想要宽松可以选XL码。冲锋衣若内搭厚衣物建议在主码基础上加大一码。防晒衣单穿直接用主码即可。
+
+冲锋衣方面：若气温偏低（约低于15℃）且有明显降雨，优先推荐StormShield Pro硬壳冲锋衣（防水20000mm、透气10000g/m²/24h、适用0℃～15℃）；若气温凉爽、偶有小雨，可选TrailGuard Lite轻量冲锋衣（防水10000mm、透气8000g/m²/24h、适用8℃～20℃）。
+
+防晒衣方面：若气温偏高且紫外线中等以上，优先推荐SunShield UPF50+防晒衣（UPF50+、适用25℃～38℃）。
+
+每次建议只选1款最匹配型号，请结合当天温度、降雨与紫外线情况确定。
+2026-12-03 22:37:59 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有12条消息，消息如下：
+2026-12-03 22:37:59 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:37:59 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 180 80kg
+2026-12-03 22:45:38 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有14条消息，消息如下：
+2026-12-03 22:45:38 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:45:38 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 150 80kg
+2026-12-03 22:45:52 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有16条消息，消息如下：
+2026-12-03 22:45:52 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:45:52 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 我输入错了 是40kg
+2026-12-03 22:53:02 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有18条消息，消息如下：
+2026-12-03 22:53:02 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-03 22:53:02 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 你猜我多重
+2026-12-03 23:45:21 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-03 23:45:21 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-03 23:45:22 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-03 23:45:22 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-03 23:45:22 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-03 23:45:22 - agent - INFO - agent_tools.py:119 - 资料文件同步结束

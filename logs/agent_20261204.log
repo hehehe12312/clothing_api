@@ -1,0 +1,19 @@
+2026-12-04 00:01:24 - agent - INFO - loader.py:26 - 开始加载嵌入模型和聊天模型
+2026-12-04 00:01:24 - agent - INFO - loader.py:46 - 嵌入模型和聊天模型已加载，开始打开向量库索引
+2026-12-04 00:01:24 - agent - INFO - loader.py:51 - 向量库索引已打开，开始组装客服
+2026-12-04 00:01:24 - agent - INFO - loader.py:56 - 基础客服已可回复
+2026-12-04 00:01:24 - agent - INFO - agent_tools.py:100 - 开始同步资料文件
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/尺码表.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/冲锋衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/洗护保养与售后规则.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/选购与场景FAQ.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/穿着与搭配说明.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/物流与订单FAQ.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - vector_store.py:72 - [加载知识库] /Users/bernice/Documents/project/ai-service-api/data/防晒衣参数表.txt 内容已经存在于知识库，跳过
+2026-12-04 00:01:24 - agent - INFO - agent_tools.py:119 - 资料文件同步结束
+2026-12-04 21:29:27 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有2条消息，消息如下：
+2026-12-04 21:29:27 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-04 21:29:27 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: 晚上好
+2026-12-04 21:29:36 - agent - INFO - middleware.py:37 - [log_before_model]: 即将调用模型，带有4条消息，消息如下：
+2026-12-04 21:29:36 - agent - INFO - middleware.py:38 - [log_before_model]: ----------省略已输出内容----------
+2026-12-04 21:29:36 - agent - INFO - middleware.py:45 - [log_before_model][HumanMessage]: hi
