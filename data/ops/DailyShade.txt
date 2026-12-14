@@ -1,0 +1,7 @@
+商品名称：DailyShade 日常防晒衣
+sku：DS-DAILY
+arrive_date：2026-12-16
+stock：80
+complaint_point：暂无集中客诉
+competitor_price：159
+fabric_note：柔软亲肤涤纶

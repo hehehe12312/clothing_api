@@ -20,18 +20,23 @@ def _load_named(label: str, fn) -> Exception | None:
 
 
 def build_agent():
-    """加载聊天模型，再组装商品运营分析助手。"""
-    from model.factory import get_chat_model
+    """按顺序加载聊天模型和嵌入模型，打开运营知识库，再组装分析助手。"""
+    from model.factory import get_chat_model, get_embed_model
 
     logger.info("开始加载聊天模型")
     err = _load_named("聊天模型", get_chat_model)
     if err is not None:
         raise err
-    # 客服 RAG 问答已停用，不再加载嵌入模型和向量库。
-    # from model.factory import get_embed_model
-    # get_embed_model()
-    # from agent.tools.agent_tools import init_knowledge
-    # init_knowledge()
+    logger.info("开始加载嵌入模型")
+    err = _load_named("嵌入模型", get_embed_model)
+    if err is not None:
+        raise err
+    from agent.tools.agent_tools import init_knowledge
+
+    logger.info("开始打开运营知识库")
+    err = _load_named("运营知识库", init_knowledge)
+    if err is not None:
+        raise err
     logger.info("开始组装商品运营分析助手")
 
     from agent.react_agent import ReactAgent

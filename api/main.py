@@ -10,16 +10,25 @@ import threading
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 from PIL import Image, ImageOps
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
-from agent.loader import _ReadyAgent, build_agent
-from api.product_analysis_store import ensure_product_analysis_tables
+from agent.loader import _ReadyAgent, build_agent, start_document_sync
+from api.analysis_report import build_analysis_pdf, report_filename
+from api.product_analysis_store import (
+    create_analysis_session,
+    delete_analysis_session,
+    ensure_product_analysis_tables,
+    get_analysis_session,
+    list_analysis_sessions,
+    save_analysis_messages,
+)
 from api.session_store import (
     attach_rules_document,
     create_session,
@@ -53,8 +62,7 @@ async def lifespan(app: FastAPI):
         logger.warning(f"[analysis] 分析表初始化失败: {exc}")
     try:
         _agent = _ReadyAgent(build_agent())
-        # 客服 RAG 资料同步已停用。
-        # start_document_sync()
+        start_document_sync()
     except Exception as exc:
         _error = exc
     yield
@@ -69,9 +77,14 @@ app.add_middleware(
 )
 
 
+class AnalysisReportRequest(BaseModel):
+    title: str = "分析报告"
+    content: str = Field(min_length=1, max_length=20000)
+
+
 class ChatRequest(BaseModel):
     user_id: str = "default"
-    session_id: str | None = None
+    session_id: str | int | None = None
     messages: list[dict]
 
 
@@ -135,17 +148,43 @@ def health():
     return {"ready": _agent is not None and _error is None, "error": None if _error is None else str(_error)}
 
 
-def _remember(session_id: str | None, user_id: str, messages: list) -> None:
-    if not session_id:
-        return
+# 客服会话写入已停用，分析流改写入 product_analysis_message。
+# def _remember(session_id: str | None, user_id: str, messages: list) -> None:
+#     if not session_id:
+#         return
+#     try:
+#         save_messages(session_id, user_id, messages)
+#     except Exception as exc:
+#         logger.warning(f"[session] 写入 MySQL 失败: {exc}")
+
+
+def _save_analysis(session_id: int, messages: list) -> None:
     try:
-        save_messages(session_id, user_id, messages)
+        save_analysis_messages(session_id, messages)
     except Exception as exc:
-        logger.warning(f"[session] 写入 MySQL 失败: {exc}")
+        logger.warning(f"[analysis] 写入分析消息失败: {exc}")
 
 
-def event_stream(agent, messages, user_id: str, session_id: str | None):
-    _remember(session_id, user_id, messages)
+def _open_analysis_session(session_id: str | int | None, messages: list) -> int | None:
+    if session_id is not None and str(session_id).isdigit():
+        try:
+            found = get_analysis_session(int(session_id))
+        except Exception as exc:
+            logger.warning(f"[analysis] 读取分析会话失败: {exc}")
+            found = None
+        if found is not None:
+            _save_analysis(found["id"], messages)
+            return found["id"]
+    try:
+        created = create_analysis_session(messages=messages)
+    except Exception as exc:
+        logger.warning(f"[analysis] 新建分析会话失败: {exc}")
+        return None
+    return created["id"]
+
+
+def event_stream(agent, messages, user_id: str, session_id: str | int | None):
+    analysis_id = _open_analysis_session(session_id, messages)
     parts: list[str] = []
     try:
         for text in agent.execute_stream(messages, user_id=user_id):
@@ -153,9 +192,13 @@ def event_stream(agent, messages, user_id: str, session_id: str | None):
             yield f"event: token\ndata: {json.dumps({'text': text}, ensure_ascii=False)}\n\n"
     finally:
         full = "".join(parts).strip()
-        if full:
-            _remember(session_id, user_id, [*messages, {"role": "assistant", "content": full}])
-    yield f"event: done\ndata: {json.dumps({'text': ''.join(parts)}, ensure_ascii=False)}\n\n"
+        if full and analysis_id is not None:
+            _save_analysis(analysis_id, [*messages, {"role": "assistant", "content": full}])
+    yield (
+        "event: done\ndata: "
+        + json.dumps({"text": "".join(parts), "session_id": analysis_id}, ensure_ascii=False)
+        + "\n\n"
+    )
 
 
 @app.post("/chat")
@@ -164,6 +207,60 @@ def chat(body: ChatRequest):
     return StreamingResponse(
         event_stream(agent, body.messages, body.user_id, body.session_id),
         media_type="text/event-stream",
+    )
+
+
+@app.get("/analysis/sessions")
+def analysis_sessions():
+    try:
+        return list_analysis_sessions()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="数据库暂时不可用") from exc
+
+
+@app.post("/analysis/sessions")
+def new_analysis_session(body: SessionCreate):
+    try:
+        return create_analysis_session(messages=body.messages)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="数据库暂时不可用") from exc
+
+
+@app.get("/analysis/sessions/{session_id}")
+def read_analysis_session(session_id: int):
+    try:
+        data = get_analysis_session(session_id)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="数据库暂时不可用") from exc
+    if data is None:
+        raise HTTPException(status_code=404, detail="会话不存在")
+    return data
+
+
+@app.delete("/analysis/sessions/{session_id}")
+def remove_analysis_session(session_id: int):
+    try:
+        deleted = delete_analysis_session(session_id)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="数据库暂时不可用") from exc
+    if not deleted:
+        raise HTTPException(status_code=404, detail="会话不存在")
+    return {"id": session_id}
+
+
+@app.post("/analysis/reports/pdf")
+def export_analysis_report(body: AnalysisReportRequest):
+    try:
+        data = build_analysis_pdf(body.title, body.content)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="报告内容为空") from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail="导出报告缺少中文字体") from exc
+    filename = report_filename(body.title)
+    return Response(
+        content=data,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(filename)}"},
     )
 
 

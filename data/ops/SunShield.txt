@@ -1,0 +1,7 @@
+商品名称：SunShield UPF50+ 防晒衣
+sku：SS-UPF
+arrive_date：2026-12-20
+stock：18
+complaint_point：凉感涂层掉粉
+competitor_price：299
+fabric_note：冰感聚酯纤维，凉感涂层

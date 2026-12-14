@@ -5,7 +5,8 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from api.db import SessionLocal, engine
 
-DEFAULT_TITLE = "新分析"
+DEFAULT_TITLE = "新会话"
+PLACEHOLDER_TITLES = {DEFAULT_TITLE, "新分析"}
 TITLE_LIMIT = 20
 
 
@@ -159,7 +160,7 @@ def save_analysis_messages(session_id: int, messages: list) -> dict | None:
         row = db.get(AnalysisSessionRow, session_id)
         if row is None:
             return None
-        if row.title == DEFAULT_TITLE:
+        if row.title in PLACEHOLDER_TITLES:
             derived = _title_from_messages(cleaned)
             if derived:
                 row.title = derived
@@ -177,3 +178,14 @@ def save_analysis_messages(session_id: int, messages: list) -> dict | None:
         db.commit()
         db.refresh(row)
         return _payload(row, _messages_for(db, row.id))
+
+
+def delete_analysis_session(session_id: int) -> bool:
+    with SessionLocal() as db:
+        row = db.get(AnalysisSessionRow, session_id)
+        if row is None:
+            return False
+        db.execute(delete(AnalysisMessageRow).where(AnalysisMessageRow.session_id == session_id))
+        db.delete(row)
+        db.commit()
+        return True

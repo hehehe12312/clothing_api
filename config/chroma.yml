@@ -1,10 +1,10 @@
-collection_name: agent
+collection_name: product_ops
 persist_directory: chroma_db
-k: 8
-data_path: data
-md5_hex_store: md5.text
+k: 4
+data_path: data/ops
+md5_hex_store: md5_ops.text
 allow_knowledge_file_type: ["txt", "pdf", "csv"]
 
-chunk_size: 200
-chunk_overlap: 20
+chunk_size: 800
+chunk_overlap: 40
 separators: ["\n\n", "\n", ".", "!", "?", "。", "！", "？", " ", ""]

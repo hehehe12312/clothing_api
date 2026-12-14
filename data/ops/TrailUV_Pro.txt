@@ -1,0 +1,7 @@
+商品名称：TrailUV Pro 户外防晒衣
+sku：TU-PRO
+arrive_date：2026-12-19
+stock：27
+complaint_point：防泼水失效
+competitor_price：349
+fabric_note：速干弹力面料，防泼水轻处理

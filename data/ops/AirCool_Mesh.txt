@@ -1,0 +1,7 @@
+商品名称：AirCool Mesh 透气防晒衣
+sku：AC-MESH
+arrive_date：2026-12-25
+stock：45
+complaint_point：网眼勾丝
+competitor_price：199
+fabric_note：网眼透气面料 + 轻薄尼龙

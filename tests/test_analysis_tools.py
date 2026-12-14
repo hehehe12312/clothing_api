@@ -149,6 +149,200 @@ class AnalysisToolTests(unittest.TestCase):
         self.assertEqual(payload["risk_list"], [{"type": "库存", "level": "高", "reason": "库存只剩3"}])
         self.assertEqual(payload["todo_list"], [{"content": "安排补货", "priority": "高"}])
 
+    def test_knowledge_fills_empty_fields_without_overwriting_source(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        source = "StormShield Pro 硬壳冲锋衣，库存 99"
+        record = (
+            "商品名称：StormShield Pro 硬壳冲锋衣\n"
+            "sku：SS-PRO\n"
+            "arrive_date：2026-12-18\n"
+            "stock：12\n"
+            "complaint_point：拉链易卡\n"
+            "competitor_price：899\n"
+            "fabric_note：三层压胶硬壳，全压胶接缝\n"
+        )
+
+        def complete(_prompt: str) -> str:
+            return json.dumps(
+                {
+                    "ok": True,
+                    "product_name": "StormShield Pro 硬壳冲锋衣",
+                    "sku": None,
+                    "arrive_date": None,
+                    "stock": "99",
+                    "complaint_point": None,
+                    "competitor_price": None,
+                    "fabric_note": None,
+                },
+                ensure_ascii=False,
+            )
+
+        payload = json.loads(extract_business_fields(source, complete, lambda _query: record))
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["stock"], "99")
+        self.assertEqual(payload["sku"], "SS-PRO")
+        self.assertEqual(payload["complaint_point"], "拉链易卡")
+        self.assertEqual(payload["fabric_note"], "三层压胶硬壳，全压胶接缝")
+
+    def test_summary_lines_still_fill_empty_fields(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        source = "看一下 SS-PRO"
+        summary = (
+            "- 商品名称：StormShield Pro 硬壳冲锋衣\n"
+            "- SKU：SS-PRO\n"
+            "- 到货日期：2026-12-18\n"
+            "- 库存：12\n"
+            "- 投诉点：拉链易卡\n"
+            "- 竞品价：899\n"
+            "- 面料说明：三层压胶硬壳，全压胶接缝\n"
+        )
+
+        def complete(_prompt: str) -> str:
+            return '{"ok": false, "error": "insufficient", "message": "资料不足"}'
+
+        payload = json.loads(extract_business_fields(source, complete, lambda _query: summary))
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["sku"], "SS-PRO")
+        self.assertEqual(payload["stock"], "12")
+        self.assertEqual(payload["arrive_date"], "2026-12-18")
+
+    def test_report_joins_same_field_with_enumeration_comma(self):
+        from agent.tools.analysis_tools import format_product_report
+
+        text = format_product_report(
+            {
+                "ok": True,
+                "products": [
+                    {"product_name": "甲冲锋衣", "sku": "A-1", "stock": "1"},
+                    {"product_name": "乙冲锋衣", "sku": "B-2", "stock": "2"},
+                ],
+            }
+        )
+        self.assertIn("- 商品名称：甲冲锋衣、乙冲锋衣", text)
+        self.assertIn("- SKU：A-1、B-2", text)
+        self.assertIn("- 库存：1、2", text)
+        self.assertIn("- 到货日期：未提供、未提供", text)
+        self.assertEqual(text.count("- 商品名称："), 1)
+
+    def test_named_shell_returns_only_that_jacket(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        def complete(_prompt: str) -> str:
+            return '{"ok": false, "error": "insufficient", "message": "资料不足"}'
+
+        payload = json.loads(extract_business_fields("东面冲锋衣", complete, lambda _query: ""))
+        self.assertEqual(payload["product_name"], "东面冲锋衣")
+        self.assertEqual(payload["sku"], "DM-01")
+        self.assertEqual(payload["stock"], "36")
+        self.assertEqual(payload["competitor_price"], "北面 Venture轻量 1299")
+        self.assertNotIn("products", payload)
+
+        brand = json.loads(extract_business_fields("东面", complete, lambda _query: ""))
+        self.assertEqual(brand["product_name"], "东面冲锋衣")
+        self.assertEqual(brand["sku"], "DM-01")
+
+        def complete_short_name(_prompt: str) -> str:
+            return '{"ok": true, "product_name": "冲锋衣", "sku": null, "arrive_date": null, "stock": null, "complaint_point": null, "competitor_price": null, "fabric_note": null}'
+
+        named = json.loads(extract_business_fields("西面冲锋衣", complete_short_name, lambda _query: ""))
+        self.assertEqual(named["product_name"], "西面冲锋衣")
+        self.assertEqual(named["sku"], "XM-01")
+
+    def test_shell_category_lists_every_shell_jacket(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        def complete(_prompt: str) -> str:
+            return '{"ok": false, "error": "insufficient", "message": "资料不足"}'
+
+        payload = json.loads(extract_business_fields("冲锋衣", complete, lambda _query: ""))
+        names = [item["product_name"] for item in payload["products"]]
+        self.assertEqual(set(names), {"南面冲锋衣", "东面冲锋衣", "西面冲锋衣"})
+        self.assertTrue(all(item["sku"] for item in payload["products"]))
+        self.assertTrue(all(str(item["competitor_price"]).startswith("北面") for item in payload["products"]))
+        self.assertFalse(any("防晒衣" in name for name in names))
+
+    def test_knowledge_is_ignored_when_product_is_not_in_source(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        record = (
+            "商品名称：StormShield Pro 硬壳冲锋衣\n"
+            "sku：SS-PRO\n"
+            "stock：12\n"
+        )
+
+        def complete(_prompt: str) -> str:
+            return json.dumps(
+                {
+                    "ok": True,
+                    "product_name": "虚构外套",
+                    "sku": "NO-SUCH",
+                    "arrive_date": None,
+                    "stock": None,
+                    "complaint_point": None,
+                    "competitor_price": None,
+                    "fabric_note": None,
+                },
+                ensure_ascii=False,
+            )
+
+        payload = json.loads(extract_business_fields("今天仓库盘点了一下", complete, lambda _query: record))
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"], "insufficient")
+
+    def test_knowledge_lookup_failure_falls_back_to_source(self):
+        from agent.tools.analysis_tools import extract_business_fields
+
+        def complete(_prompt: str) -> str:
+            return json.dumps(
+                {
+                    "ok": True,
+                    "product_name": "山脊冲锋衣",
+                    "sku": None,
+                    "arrive_date": None,
+                    "stock": None,
+                    "complaint_point": None,
+                    "competitor_price": None,
+                    "fabric_note": None,
+                },
+                ensure_ascii=False,
+            )
+
+        def search(_query: str) -> str:
+            raise RuntimeError("向量库还没有打开")
+
+        payload = json.loads(extract_business_fields("商品名称：山脊冲锋衣", complete, search))
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["product_name"], "山脊冲锋衣")
+        self.assertIsNone(payload["sku"])
+
+    def test_risk_prompt_includes_retrieved_rules(self):
+        from agent.tools.analysis_tools import analyze_risks_and_todos
+
+        seen = {}
+
+        def complete(prompt: str) -> str:
+            seen["prompt"] = prompt
+            return '{"risk_list":[],"todo_list":[]}'
+
+        structured = json.dumps(
+            {
+                "ok": True,
+                "product_name": "StormShield Pro 硬壳冲锋衣",
+                "sku": "SS-PRO",
+                "arrive_date": None,
+                "stock": "12",
+                "complaint_point": None,
+                "competitor_price": None,
+                "fabric_note": None,
+            },
+            ensure_ascii=False,
+        )
+        analyze_risks_and_todos(structured, complete, lambda _query: "stock 小于 20：等级高")
+        self.assertIn("stock 小于 20：等级高", seen["prompt"])
+        self.assertIn("SS-PRO", seen["prompt"])
+
     def test_tools_stay_separate_and_prompt_requires_order(self):
         from agent.tools.analysis_tools import extract_business_info, risk_and_todo_analysis
         from utils.prompt_loader import load_analysis_prompt
