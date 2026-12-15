@@ -41,6 +41,10 @@ def report_sections(content: str) -> list[tuple[str, str]]:
         body = text.strip()
         return [("分析内容", body)] if body else []
     sections = []
+    preface = text[: marks[0][1]].strip()
+    if preface.startswith("需要确认"):
+        body = preface.split("：", 1)[1].strip() if "：" in preface else preface
+        sections.append(("需要确认", body))
     for index, (name, _start, end) in enumerate(marks):
         next_start = marks[index + 1][1] if index + 1 < len(marks) else len(text)
         sections.append((name, text[end:next_start].strip() or "无"))

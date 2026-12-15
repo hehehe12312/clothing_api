@@ -49,6 +49,13 @@ class AnalysisReportTests(unittest.TestCase):
         self.assertIn("跟进南面冲锋衣（NM-01）拉链易卡问题，核实并处理客诉（优先级：中）", text)
         self.assertIn("关注南面冲锋衣（NM-01）库存（12），评估补货需求（优先级：中）", text)
 
+    def test_confirm_line_is_its_own_section(self):
+        content = "需要确认：这条竞品价对应哪一款？东面冲锋衣，还是西面冲锋衣？\n\n" + SAMPLE
+        sections = report_sections(content)
+        self.assertEqual(sections[0][0], "需要确认")
+        self.assertIn("东面冲锋衣", sections[0][1])
+        self.assertEqual([name for name, _body in sections[1:]], ["结构化信息", "风险清单", "待办清单"])
+
     def test_empty_content_is_rejected(self):
         with self.assertRaises(ValueError):
             build_analysis_pdf("冲锋衣", "   ")

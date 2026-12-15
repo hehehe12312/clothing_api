@@ -352,37 +352,68 @@ def _same_fact(field: str, catalog: str, received: str) -> bool:
     return False
 
 
-def _mismatches_for(
-    catalog_fields: dict[str, str | None],
-    received: dict[str, str | None],
-    product_name: str,
-) -> list[dict[str, str]]:
-    found = []
+def _catalog_only(record: dict[str, str]) -> dict[str, str | None]:
+    fields = {key: None for key in FIELDS}
+    _apply_ops_record(fields, record)
+    return fields
+
+
+def _apply_received(fields: dict[str, str | None], received: dict[str, str | None]) -> list[dict[str, str]]:
+    """用收到的值改表格，并记下每一处改动。相同的值不记。"""
+    changes = []
+    product_name = _as_text(fields.get("product_name")) or ""
     for key, label in _FIELD_LABELS:
         if key == "product_name":
             continue
         incoming = _as_text(received.get(key))
         if not incoming:
             continue
-        current = _as_text(catalog_fields.get(key))
+        current = _as_text(fields.get(key))
         if current and _same_fact(key, current, incoming):
             continue
-        found.append(
+        fields[key] = incoming
+        changes.append(
             {
                 "field": key,
                 "label": label,
                 "product_name": product_name,
-                "catalog": current or "未提供",
-                "received": incoming,
+                "before": current or "未提供",
+                "after": incoming,
             }
         )
-    return found
+    return changes
 
 
-def _catalog_only(record: dict[str, str]) -> dict[str, str | None]:
-    fields = {key: None for key in FIELDS}
-    _apply_ops_record(fields, record)
-    return fields
+def _choice(names: list[str]) -> str:
+    if len(names) >= 2:
+        return f"{'、'.join(names[:-1])}，还是{names[-1]}"
+    return names[0] if names else "哪一款"
+
+
+def _unassigned_fields(products: list[dict], received: dict[str, str | None]) -> list[str]:
+    pending = []
+    for key, _label in _FIELD_LABELS:
+        if key == "product_name":
+            continue
+        incoming = _as_text(received.get(key))
+        if not incoming:
+            continue
+        current_values = [
+            value for value in (_as_text(item.get(key)) for item in products) if value
+        ]
+        if current_values and all(_same_fact(key, value, incoming) for value in current_values):
+            continue
+        pending.append(key)
+    return pending
+
+
+def _clarify_question(products: list[dict], pending: list[str]) -> str:
+    names = [_as_text(item.get("product_name")) or "" for item in products]
+    names = [name for name in names if name]
+    choice = _choice(names)
+    if pending == ["competitor_price"]:
+        return f"这条竞品价对应哪一款？{choice}？确认前不写入竞品价。"
+    return f"这些信息对应哪一款？{choice}？确认前不改表。"
 
 
 def _result_from_matches(
@@ -398,10 +429,10 @@ def _result_from_matches(
         fields = _catalog_only(matched[0])
         if not any(fields.values()):
             return None
+        changes = _apply_received(fields, received)
         payload = {"ok": True, **fields}
-        mismatches = _mismatches_for(fields, received, _as_text(fields.get("product_name")) or "")
-        if mismatches:
-            payload["mismatches"] = mismatches
+        if changes:
+            payload["changes"] = changes
         return json.dumps(payload, ensure_ascii=False)
     products = []
     for record in matched:
@@ -411,34 +442,49 @@ def _result_from_matches(
     if not products:
         return None
     payload = {"ok": True, "products": products}
-    if _source_carries_facts(received, matched):
-        names = "、".join(_as_text(item.get("product_name")) or "" for item in products)
-        mismatches = []
-        for key, label in _FIELD_LABELS:
-            if key == "product_name":
-                continue
-            incoming = _as_text(received.get(key))
-            if not incoming:
-                continue
-            current_values = [
-                value
-                for value in (_as_text(item.get(key)) for item in products)
-                if value
-            ]
-            if current_values and all(_same_fact(key, value, incoming) for value in current_values):
-                continue
-            mismatches.append(
-                {
-                    "field": key,
-                    "label": label,
-                    "product_name": names,
-                    "catalog": "、".join(current_values) if current_values else "未提供",
-                    "received": incoming,
-                }
-            )
-        if mismatches:
-            payload["mismatches"] = mismatches
+    pending = _unassigned_fields(products, received) if _source_carries_facts(received, matched) else []
+    if pending:
+        payload["clarify"] = {"question": _clarify_question(products, pending), "fields": pending}
     return json.dumps(payload, ensure_ascii=False)
+
+
+def _names_only_one_product(text: str) -> bool:
+    matched = matched_ops_records(text, load_ops_catalog())
+    if len(matched) != 1 or not _specific_match(matched[0], text):
+        return False
+    record = matched[0]
+    leftover = text
+    for token in (
+        record.get("product_name") or "",
+        record.get("sku") or "",
+        _model_token(record.get("product_name") or ""),
+        _brand(record.get("product_name") or ""),
+    ):
+        if token:
+            leftover = leftover.replace(token, "")
+    leftover = re.sub(r"[\s，,。！？、：:的款]+", "", leftover)
+    return leftover == ""
+
+
+def combine_pending_clarification(messages: list[dict]) -> str | None:
+    """上一条在追问是哪一款，这一条只点了名时，把两段原文拼在一起再抽取。"""
+    kept = [
+        item
+        for item in messages
+        if item.get("role") in ("user", "assistant") and isinstance(item.get("content"), str) and item.get("content").strip()
+    ]
+    if len(kept) < 3:
+        return None
+    latest, previous_assistant, previous_user = kept[-1], kept[-2], kept[-3]
+    if latest.get("role") != "user" or previous_assistant.get("role") != "assistant" or previous_user.get("role") != "user":
+        return None
+    if "需要确认：" not in previous_assistant.get("content", ""):
+        return None
+    latest_text = latest["content"].strip()
+    prior = previous_user["content"].strip()
+    if not prior or not _names_only_one_product(latest_text):
+        return None
+    return f"{prior}\n{latest_text}"
 
 
 def extract_business_fields(text: str, complete, search=None) -> str:
@@ -484,65 +530,69 @@ def _with_yuan(value: str) -> str:
     return f"{text}元"
 
 
-def _mismatch_items(extract_payload: dict) -> tuple[list[dict], list[dict]]:
-    raw = extract_payload.get("mismatches")
+def _clarify(extract_payload: dict) -> dict:
+    clarify = extract_payload.get("clarify")
+    return clarify if isinstance(clarify, dict) else {}
+
+
+def _change_todos(extract_payload: dict) -> list[dict]:
+    raw = extract_payload.get("changes")
     if not isinstance(raw, list):
-        return [], []
-    risks = []
+        return []
     todos = []
     for item in raw:
         if not isinstance(item, dict):
             continue
         label = _as_text(item.get("label"))
-        received = _as_text(item.get("received"))
-        if not label or not received:
+        after = _as_text(item.get("after"))
+        if not label or not after:
             continue
-        product = _as_text(item.get("product_name")) or "该商品"
-        catalog = _as_text(item.get("catalog")) or "未提供"
+        before = _as_text(item.get("before")) or "未提供"
         if item.get("field") in ("price", "competitor_price"):
-            catalog = _with_yuan(catalog)
-            received = _with_yuan(received)
-        risks.append(
-            {
-                "type": "资料不符",
-                "level": "中",
-                "reason": f"{product}{label}原表为{catalog}，收到信息为{received}，未改表",
-            }
-        )
+            before = _with_yuan(before)
+            after = _with_yuan(after)
+        product = _as_text(item.get("product_name")) or "该商品"
         todos.append(
             {
-                "content": f"核实{product}{label}：原表{catalog}，收到信息{received}",
+                "content": f"已更新{product}{label}：由{before}改为{after}",
                 "priority": "中",
             }
         )
-    return risks, todos
+    return todos
 
 
 def format_product_report(extract_payload: dict, risk_payload: dict | None = None) -> str:
     products = extract_payload.get("products")
     if not isinstance(products, list) or not products:
         products = [{key: extract_payload.get(key) for key, _label in _FIELD_LABELS}]
-    lines = ["## 结构化信息"]
+    clarify = _clarify(extract_payload)
+    question = _as_text(clarify.get("question")) or ""
+    hide_competitor = "competitor_price" in (clarify.get("fields") or [])
+    lines = []
+    if question:
+        lines.extend([f"需要确认：{question}", ""])
+    lines.append("## 结构化信息")
     usable = [product for product in products if isinstance(product, dict)]
     for key, label in _FIELD_LABELS:
+        if key == "competitor_price" and hide_competitor:
+            lines.append(f"- {label}：未提供")
+            continue
         values = [_as_text(product.get(key)) or "未提供" for product in usable]
         if key in ("price", "competitor_price"):
             values = [_with_yuan(value) for value in values]
         if values:
             lines.append(f"- {label}：{'、'.join(values)}")
-    mismatch_risks, mismatch_todos = _mismatch_items(extract_payload)
     lines.extend(["", "## 风险清单"])
-    risks = list(mismatch_risks)
-    extra_risks = (risk_payload or {}).get("risk_list") if isinstance(risk_payload, dict) else None
-    if isinstance(extra_risks, list):
-        risks.extend(item for item in extra_risks if isinstance(item, dict))
-    if not risks:
+    risks = (risk_payload or {}).get("risk_list") if isinstance(risk_payload, dict) else None
+    if not isinstance(risks, list) or not risks:
         lines.append("无")
     else:
         for item in risks:
+            if not isinstance(item, dict):
+                continue
             lines.append(f"- {item.get('type', '')}（{item.get('level', '')}）：{item.get('reason', '')}")
     lines.extend(["", "## 待办清单"])
-    todos = list(mismatch_todos)
+    todos = _change_todos(extract_payload)
     extra_todos = (risk_payload or {}).get("todo_list") if isinstance(risk_payload, dict) else None
     if isinstance(extra_todos, list):
         todos.extend(item for item in extra_todos if isinstance(item, dict))
@@ -565,7 +615,7 @@ def _risk_prompt(structured: str, knowledge: str = "") -> str:
         "type、level、reason、content、priority 都必须有内容，缺任何一项就不要输出该条。\n"
         "只能依据 JSON 里非 null 的字段，以及知识库里明确写出的规则下结论。"
         "没有依据就输出空数组，禁止编造原文和知识库里不存在的事实。"
-        "mismatches 里的差异由系统单独写入风险和待办，不要再输出资料不符。\n"
+        "changes 里的改表记录由系统写入待办，不要再输出已更新。\n"
         "level 和 priority 只用高、中、低。\n"
         f"{reference}\n"
         f"结构化数据：\n{structured}"

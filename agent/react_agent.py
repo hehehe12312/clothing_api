@@ -5,6 +5,7 @@ from agent.tools.analysis_tools import (
     analyze_risks_and_todos,
     extract_business_fields,
     extract_business_info,
+    combine_pending_clarification,
     format_product_report,
     is_extract_failure,
     parse_json_object,
@@ -105,10 +106,16 @@ class ReactAgent(object):
         if self.max_history > 0:
             kept = kept[-self.max_history:]
         cleaned = [message for message, _spoken in kept]
+        combined = combine_pending_clarification(cleaned)
+        if combined:
+            for message in reversed(cleaned):
+                if message["role"] == "user":
+                    message["content"] = combined
+                    break
         user_text = ""
         for message, spoken in reversed(kept):
             if message["role"] == "user":
-                user_text = spoken or ""
+                user_text = message["content"] if combined else (spoken or "")
                 break
         executed: list[str] = []
         context = {"report": False, "user_id": str(user_id), "executed_tools": executed}
